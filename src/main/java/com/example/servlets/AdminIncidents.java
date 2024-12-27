@@ -81,7 +81,7 @@ public class AdminIncidents extends HttpServlet {
                 if (endTs != null) {
                     LocalDateTime endLdt = endTs.toLocalDateTime();
                     inc.setEnd_datetime(dtf.format(endLdt));
-                } else {
+                } else {  //
                     inc.setEnd_datetime(null);
                 }
 
