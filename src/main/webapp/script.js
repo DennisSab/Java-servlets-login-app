@@ -115,11 +115,8 @@ document.getElementById('verifyAddress').addEventListener('click', function() {
     console.log("Checking address:", fullAddress);
 
     const xhr = new XMLHttpRequest();
-    xhr.withCredentials = true;
-
-    xhr.open('GET', "https://forward-reverse-geocoding.p.rapidapi.com/v1/search?q=" + fullAddress + "&accept-language=en&limit=5");
-    xhr.setRequestHeader('x-rapidapi-key', 'REMOVED_API_KEY'); // Replace with your actual API key
-    xhr.setRequestHeader('x-rapidapi-host', 'forward-reverse-geocoding.p.rapidapi.com');
+    // The API key stays on the server: GeocodeServlet adds it from the RAPIDAPI_KEY env variable.
+    xhr.open('GET', 'geocode?q=' + encodeURIComponent(fullAddress));
 
     xhr.addEventListener("readystatechange", function () {
         if (this.readyState === this.DONE) {
