@@ -6,7 +6,7 @@ A web app for registering **citizens and volunteer firefighters**, built with **
 
 - **Two account types:** citizen or volunteer firefighter. Volunteers fill in extra fields (type, height, weight) and accept extra terms.
 - **Registration with checks:** password strength and match checks in the browser, and a duplicate check on username, email and phone on the server.
-- **Address geocoding:** the address is turned into latitude and longitude with a geocoding API, then saved with the user.
+- **Address geocoding:** the address is turned into latitude and longitude through a server-side proxy to a geocoding API, so the API key never reaches the browser.
 - **Sessions:** login creates an `HttpSession` with a 30-minute timeout. Profile pages only work with an active session.
 - **Profile:** view and update personal details through JSON endpoints called with `fetch`.
 
@@ -29,25 +29,27 @@ A web app for registering **citizens and volunteer firefighters**, built with **
 | `GET` | `/getUserDetails` | Return the logged-in user's details as JSON |
 | `POST` | `/updateUserDetails` | Update the logged-in user's details |
 | `POST` | `/logout` | End the session |
+| `GET` | `/geocode?q=` | Geocode an address (proxy to RapidAPI, key read from `RAPIDAPI_KEY`) |
 
 ## Run it locally
 
 1. Install JDK 11+, Maven, MySQL 8 and Tomcat 9.
 2. Create a MySQL database named `hy359_2024` with `users` and `volunteers` tables, and set your connection details in [`DBConnection.java`](src/main/java/com/example/DBConnection.java).
-3. Build and deploy:
+3. Set your RapidAPI key as an environment variable for Tomcat: `export RAPIDAPI_KEY=...`
+4. Build and deploy:
 
 ```bash
 mvn clean package
-cp target/example-1.0-SNAPSHOT.war $CATALINA_HOME/webapps/
+cp target/example.war $CATALINA_HOME/webapps/
 ```
 
-4. Open `http://localhost:8080/example-1.0-SNAPSHOT/`.
+5. Open `http://localhost:8080/example/`.
 
 ## What I would improve
 
 This was a course project. In a production version I would:
 
 - Hash passwords with BCrypt instead of storing them as plain text.
-- Read database credentials and API keys from environment variables, not from code.
+- Read the database credentials from environment variables too.
 - Add a schema file (or Flyway migrations), unit tests and a CI pipeline.
 - Package it as a Docker image with MySQL in Docker Compose.
